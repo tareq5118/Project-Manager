@@ -1,0 +1,53 @@
+// {
+//   "compilerOptions": {
+//     "allowJs": true,
+//     "target": "es5",
+//     "module": "esnext",
+//     "baseUrl": "./",
+//     "moduleResolution": "bundler",
+//     "paths": {
+//       "@/*": [
+//         "src/*"
+//       ]
+//     },
+//     "lib": [
+//       "esnext",
+//       "dom",
+//       "dom.iterable",
+//       "scripthost"
+//     ]
+//   }
+// }
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "target": "es5",
+    "module": "esnext",
+    "baseUrl": "./",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@/*": [
+        "src/*"
+      ]
+    },
+    "lib": [
+      "esnext",
+      "dom",
+      "dom.iterable",
+      "scripthost"
+    ],
+    "types": [
+      "vite/client",
+      "vuetify"
+    ]
+  },
+  "include": [
+    "src/**/*",
+    "node_modules/vuetify/lib/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+  
+}
