@@ -10,7 +10,7 @@
 </template>
 
 <script >
-  import {usersServices} from "./services/UsersServices.js"
+  // import {usersServices} from "./services/UsersServices.js"
   import { useTaskStore } from "./stores/TaskStore.js";
 // import {taskDetails} from "./components/taskDetails.vue"
 import TaskDetails from "./components/taskDetails.vue";
@@ -22,16 +22,16 @@ import KanbanBoard from "./views/KanbanBoard.vue";
       return{ taskStore}
     }
   }
-  async function fetchData(){
-    try {
-      const response=await usersServices.getUsers();
-      console.log(response);
+  // async function fetchData(){
+  //   try {
+  //     const response=await usersServices.getUsers();
+  //     console.log(response);
       
-    } catch (error) {
-      console.log(error);
+  //   } catch (error) {
+  //     console.log(error);
       
-    }
-  } 
-  fetchData();
+  //   }
+  // } 
+  // fetchData();
   
 </script>

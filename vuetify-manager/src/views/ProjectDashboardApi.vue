@@ -2,7 +2,13 @@
 <template>
   <v-app>
     <v-navigation-drawer permanent color="white" theme="light">
-      <v-list-item class="py-4" title="ProjectFlow" subtitle="نظام إدارة المهام" prepend-icon="mdi-format-list-checks" style="color: #1976D2;"></v-list-item>
+      <v-list-item
+        class="py-4"
+        title="ProjectFlow"
+        subtitle="نظام إدارة المهام"
+        prepend-icon="mdi-format-list-checks"
+        style="color: #1976D2;"
+      ></v-list-item>
       <v-divider />
       <v-list density="compact" nav>
         <v-list-item prepend-icon="mdi-folder-open" title="المشاريع" value="projects" active color="primary" />
@@ -187,12 +193,47 @@ export default {
       this.modal.show = true
     },
 
-    onSaved() {
-      this.showSnackbar('تم حفظ المشروع بنجاح.', 'success')
-    },
+    // async onSaved(projectData) {
+    //   try {
+    //     if (this.modal.mode === 'create') {
+    //       await this.createProject(projectData)
+    //     } else if (this.modal.mode === 'edit') {
+    //       await this.updateProject(this.modal.editingId)
+    //     }
+    //     this.showSnackbar('تم حفظ المشروع بنجاح.', 'success')
+    //     await this.fetchPojects()
+    //   } catch (err) {
+    //     this.showSnackbar('فشل في حفظ المشروع.', 'error')
+    //     console.error(err)
+    //   }
+    // },
+    async onSaved(projectData) {
+  try {
+    if (this.modal.mode === 'create') {
+      await this.createProject(projectData)
+    } else if (this.modal.mode === 'edit') {
+      await this.updateProject(this.modal.editingId, projectData) // أرسل بيانات التحديث
+    }
 
-    onDeleted(item) {
-      this.showSnackbar(`تم حذف المشروع "${item.name}".`, 'success')
+    this.showSnackbar('تم حفظ المشروع بنجاح.', 'success')
+
+    await this.fetchProjects() 
+  } catch (err) {
+    this.showSnackbar('فشل في حفظ المشروع.', 'error')
+    console.error(err)
+  }
+},
+
+
+    async onDeleted(item) {
+      try {
+        await this.deleteProject(item.id)
+        this.showSnackbar(`تم حذف المشروع "${item.name}".`, 'success')
+        await this.fetchPojects()
+      } catch (err) {
+        this.showSnackbar('فشل في حذف المشروع.', 'error')
+        console.error(err)
+      }
     },
 
     showSnackbar(text, type = 'success') {
@@ -202,11 +243,11 @@ export default {
     }
   },
 
-//   created() {
-//     this.fetchProjects().catch(err => {
-//       console.error('fetchProjects error:', err)
-//     })
-//   }
+  created() {
+    this.fetchProjects().catch(err => {
+      console.error('fetchProjects error:', err)
+    })
+  }
 }
 </script>
 
