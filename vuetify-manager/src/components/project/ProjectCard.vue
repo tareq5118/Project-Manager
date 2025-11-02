@@ -2,10 +2,10 @@
   <v-card
     class="rounded-xl pa-4"
     elevation="2"
-    @click="openKanban"
-    style="cursor: pointer"
+    
   >
-    <v-card-title>{{ project.name }}</v-card-title>
+    <v-card-title  @click="openKanban"
+    style="cursor: pointer">{{ project.name }}</v-card-title>
     <v-card-subtitle>{{ project.description }}</v-card-subtitle>
 
     <v-card-text>
