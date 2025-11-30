@@ -1,0 +1,37 @@
+import { en } from "vuetify/locale"
+
+export default {
+   appTitle: "ProjectFlow",
+  appSubtitle: "Task Management System",
+
+  projects: "Projects",
+  tasks: "Tasks",
+  analytics: "Analytics",
+  users: "User Management",
+  settings: "Settings",
+  dashboard: "Projects Dashboard",
+  createProject: "Create New Project",
+  "appTitle": "Project Management",
+  "appSubtitle": "Dashboard & Monitoring",
+  "projects": "Projects",
+  "tasks": "Tasks",
+  "analytics": "Analytics",
+  "users": "Users",
+  "settings": "Settings",
+  "help": "Help",
+  "dashboard": "Dashboard",
+  "toggleLang": "Switch Language",
+  "toggleTheme": "Toggle Theme",
+  "dark": "Dark Mode",
+  "light": "Light Mode",
+  logout: "Logout",
+  "profile": "Profile",
+  "guest": "Guest",
+  "logoutTitle": "Confirm Logout",
+  "logoutText": "Are you sure you want to log out?",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  $vuetify: {
+    ...en,
+  },
+}

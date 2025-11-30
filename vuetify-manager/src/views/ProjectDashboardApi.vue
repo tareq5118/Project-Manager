@@ -1,7 +1,7 @@
 <!-- src/views/ProjectsPage.vue -->
 <template>
   <v-app>
-    <v-navigation-drawer permanent color="white" theme="light">
+    <!-- <v-navigation-drawer permanent color="white" theme="light">
       <v-list-item
         class="py-4"
         title="ProjectFlow"
@@ -17,23 +17,22 @@
         <v-list-item prepend-icon="mdi-account-group" title="إدارة المستخدمين" value="users" />
         <v-list-item prepend-icon="mdi-cog" title="الإعدادات" value="settings" />
       </v-list>
-    </v-navigation-drawer>
-
+    </v-navigation-drawer> -->
     <v-main>
-      <v-toolbar color="white" flat class="border-b shadow-sm">
+
+
+      <!-- <v-toolbar color="white" flat class="border-b shadow-sm">
         <v-toolbar-title class="font-weight-bold">لوحة المشاريع</v-toolbar-title>
         <v-spacer />
-        <v-btn color="primary" class="font-weight-bold" @click="openCreateModal">
-          <v-icon start>mdi-plus-circle</v-icon>
-          إنشاء مشروع جديد
-        </v-btn>
-      </v-toolbar>
+      
+      </v-toolbar> -->
 
       <v-container fluid class="pa-6">
         <!-- Filters -->
         <v-row dense class="mb-4">
           <v-col cols="12" sm="6" lg="3">
-            <v-text-field
+            <!-- <v-text-field
+
               v-model="filters.query"
               label="البحث بالاسم أو الوصف"
               prepend-inner-icon="mdi-magnify"
@@ -42,9 +41,13 @@
               clearable
               hide-details
               class="bg-white rounded-lg"
-            />
+            /> -->
+              <v-btn color="primary" class="font-weight-bold" @click="openCreateModal">
+          <v-icon start>mdi-plus-circle</v-icon>
+          إنشاء مشروع جديد
+        </v-btn>
           </v-col>
-
+<!-- 
           <v-col cols="12" sm="6" lg="3">
             <v-select
               v-model="filters.status"
@@ -79,7 +82,7 @@
               hide-details
               class="bg-white rounded-lg"
             />
-          </v-col>
+          </v-col> -->
         </v-row>
 
         <!-- Loading -->
@@ -130,13 +133,14 @@
 import ProjectsGrid from '@/components/project/ProjectsGrid.vue'
 import ProjectFormDialog from '@/components/project/ProjectFormDialog.vue'
 import ConfirmDeleteDialog from '@/components/project/ConfirmDeleteDialog.vue'
+import mainLayout from '@/Layout/mainLayout.vue'
 import AppSnackbar from '@/components/project/AppSnackbar.vue'
 import { useProjectStore } from '@/stores/ProjectStore'
 import { mapState, mapActions } from 'pinia'
 
 export default {
   name: 'ProjectsPage',
-  components: { ProjectsGrid, ProjectFormDialog, ConfirmDeleteDialog, AppSnackbar },
+  components: { mainLayout,ProjectsGrid, ProjectFormDialog, ConfirmDeleteDialog, AppSnackbar, },
 
   data() {
     return {
@@ -215,9 +219,9 @@ export default {
       await this.updateProject(this.modal.editingId, projectData) // أرسل بيانات التحديث
     }
 
+    await this.fetchProjects() 
     this.showSnackbar('تم حفظ المشروع بنجاح.', 'success')
 
-    await this.fetchProjects() 
   } catch (err) {
     this.showSnackbar('فشل في حفظ المشروع.', 'error')
     console.error(err)

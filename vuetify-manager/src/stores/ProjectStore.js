@@ -192,7 +192,6 @@ export const useProjectStore = defineStore('projects', {
       this.error=null
       try {
         const res = await api.post('https://project-management-barakah.vercel.app/projects', newProject)
-        // إما إعادة جلب البيانات أو دفع المشروع حديثاً محلياً
         await this.fetchProjects()
         return res.data 
       } catch (err) {
@@ -237,7 +236,7 @@ export const useProjectStore = defineStore('projects', {
       }
     },
 
-    // GET /projects/:id (مساعد)
+    // GET /projects/:id 
     async fetchProjectById(projectId) {
       this.isLoading = true
       this.error=null

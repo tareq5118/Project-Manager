@@ -30,7 +30,6 @@ export const useKanbanStore = defineStore('kanban', {
     async fetchTasks(projectId ) {
       this.isLoading = true
       try {
-        // أفضل أن يكون endpoint: GET /projects/:projectId/tasks
         const url = `https://project-management-barakah.vercel.app/tasks/project/${projectId}` 
         const res = await api.get(url)
         this.tasks = res.data; 
@@ -58,21 +57,22 @@ export const useKanbanStore = defineStore('kanban', {
     },
 
     // تحديث مهمة
-    async updateTask(id, taskData) {
-      this.isLoading = true
-      // this.setError(null)
-      try {
-        const res = await api.patch(`https://project-management-barakah.vercel.app/tasks/${id}`, taskData)
-         await this.fetchTasks(taskData.projectId)
-        return res.data
-      } catch (err) {
-        // this.setError('Failed to update task')
-        // console.error('updateTask error', err)
-        throw err
-      } finally {
-        this.isLoading = false
-      }
-    },
+async updateTask(id, taskData) {
+  this.isLoading = true
+  try {
+    const res = await api.patch(`https://project-management-barakah.vercel.app/tasks/${id}`, taskData)
+    if (taskData.projectId) {
+      await this.fetchTasks(taskData.projectId)
+    }
+    return res.data
+  } catch (err) {
+    console.error('updateTask error', err)
+    throw err
+  } finally {
+    this.isLoading = false
+  }
+},
+
 
     // حذف مهمة
     async deleteTask(id) {

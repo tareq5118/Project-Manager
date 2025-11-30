@@ -1,4 +1,4 @@
-src/views/Login.vue
+<!-- src/views/Login.vue
 <template>
   <v-app>
     <v-main class="d-flex align-center justify-center" style="min-height:100vh; background:#f5f7f8;">
@@ -129,4 +129,4 @@ export default {
 
 <style scoped>
 .v-application { font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto; }
-</style>
+</style> -->

@@ -5,7 +5,7 @@
         <v-card elevation="8" class="pa-8 rounded-lg">
           <div class="text-center mb-6">
             <v-icon size="56" color="primary">mdi-shield-lock</v-icon>
-            <h2 class="mt-3 mb-1 font-weight-bold">Admin Portal</h2>
+            <h2 class="mt-3 mb-1 font-weight-bold">Log In</h2>
             <p class="text-medium-emphasis">Please sign in to your account</p>
           </div>
 
@@ -41,8 +41,8 @@
 
             <!-- Buttons -->
             <v-row>
-              <v-col cols="12" class="d-flex gap-4">
-                <v-btn color="primary" class="flex-grow-1" type="submit" :loading="isLoading">
+              <v-col cols="12" class="d-flex ">
+                <v-btn color="primary" class="flex-grow-1 mx-3" type="submit" :loading="isLoading">
                   Log In
                 </v-btn>
                 <v-btn variant="outlined" class="flex-grow-1" @click="clear" :disabled="isLoading">
@@ -53,7 +53,7 @@
           </v-form>
 
           <div class="text-center mt-8 text-caption text-medium-emphasis">
-            © 2023 ProjectManagement Inc. All rights reserved.
+            © 2025 ProjectManagement
           </div>
         </v-card>
       </v-col>
@@ -78,11 +78,9 @@ export default {
     }
   },
   computed: {
-    // نستخدم mapState لقراءة التوكن إن أردت (مثال)
     ...mapState(useAuthStore, ['token'])
   },
   methods: {
-    // خريطة الدوال من authStore: setToken, setUser, clearToken متوفرة في الـstore
     ...mapActions(useAuthStore, ['setToken', 'setUser', 'clearToken']),
 
     validateInputs() {
@@ -90,7 +88,6 @@ export default {
         this.error = 'Email is required'
         return false
       }
-      // email basic check
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
       if (!emailPattern.test(this.email)) {
         this.error = 'Invalid email'
@@ -127,7 +124,6 @@ export default {
       this.error = null
 
       try {
-        // استدعاء API: POST /auth/login
         const res = await api.post('https://project-management-barakah.vercel.app/auth/login', {
           email: this.email,
           password: this.password
@@ -141,16 +137,12 @@ export default {
           return
         }
 
-        // استخدم دوال الـstore المربوطة عبر mapActions
         this.setToken(token)
         if (user) this.setUser(user)
 
-        // حفظ في localStorage من جهة authStore (يفعل ذلك عادة) - لكن للتأكيد:
         try { localStorage.setItem('access_token', token) } catch (_) {}
 
-        // إعادة التوجيه لصفحة المشاريع (تأكّد اسم المسار في router)
         if (this.$router) {
-          // نتحقق إن كان المسار موجود قبل push لتجنّب "No match" errors
           const router = this.$router
           if (router.hasRoute && router.hasRoute('Projects')) {
             router.push({ name: 'Projects' }).catch(() => {})
@@ -159,7 +151,6 @@ export default {
           }
         }
       } catch (err) {
-        // طباعة تفصيلية لمساعدة التشخيص إن أردت
         console.error('Login API error (full):', err)
         const resp = err?.response
         if (resp) {

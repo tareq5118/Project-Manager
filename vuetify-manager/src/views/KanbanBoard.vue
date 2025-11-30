@@ -19,8 +19,12 @@
             class="flex-shrink-0"
             style="min-width: 300px"
           >
-            <v-card class="d-flex flex-column" height="100%">
-              <v-card-title class="d-flex justify-space-between align-center">
+            <v-card class="d-flex flex-column" height="100% "
+            :style="{ backgroundColor: col.color }"
+            >
+              <v-card-title class="d-flex justify-space-between align-center " 
+            :style="{ backgroundColor: col.color }"
+              >
                 <div>
                   <div class="text-subtitle-1 font-weight-bold">
                     {{ col.title }}
@@ -87,7 +91,7 @@
                         <v-btn
                           icon
                           small
-                          color="red"
+                          class="bg-red-darken-1 mx-2"
                           @click="deleteTask(task.id)"
                           ><v-icon>mdi-delete</v-icon></v-btn
                         >
@@ -109,8 +113,7 @@
       </v-container>
     </v-main>
 
-    <!-- TaskDialog component (مفصول) -->
-    <task-dialog
+     <task-dialog
       :key="dialogKey"
       :show="dialog"
       :task="form"
@@ -118,7 +121,16 @@
       :status-options="statusOptions"
       @close="closeDialog"
       @save="onDialogSave"
-    />
+        v-model="dialog"
+  :model-task="form"
+
+    /> 
+    <!-- <task-dialog
+  v-model="dialog"
+  :model-task="form"
+  :status-options="statusOptions"
+  @save="onDialogSave"
+/> -->
 
     <v-snackbar v-model="snackbar" timeout="2500" top right
       >{{ snackbarText }}
@@ -172,12 +184,12 @@ export default {
         { text: "In Review", value: "inreview" },
         { text: "Done", value: "done" },
       ],
-      columns: [
-        { key: "todo", title: "To Do" },
-        { key: "inprogress", title: "In Progress" },
-        { key: "inreview", title: "In Review" },
-        { key: "done", title: "Done" },
-      ],
+    columns: [
+  { key: "todo", title: "To Do", color: "#BBDEFB" },        // أزرق هادئ - للمهام الجديدة
+  { key: "inprogress", title: "In Progress", color: "#FFE082" }, // أصفر فاتح - يدل على العمل الجاري
+  { key: "inreview", title: "In Review", color: "#CE93D8" }, // بنفسجي ناعم - للمراجعة
+  { key: "done", title: "Done", color: "#A5D6A7" }          // أخضر مريح - للمهام المنجزة
+]
     };
   },
 
@@ -310,35 +322,73 @@ export default {
     //     this.snackbar = true;
     //   }
     // },
-    async onDialogSave(payload) {
-      const toSend = {
-        id:payload.id||null,
-        name: payload.name,
-        description: payload.description || "",
-        startDate: payload.startDate || null,
-        endDate: payload.endDate || null,
-        projectId: this.projectId,  
-        userId: 1,
-        statusId: Number(this.statusId(payload.statusKey)), 
-      };
+    // async onDialogSave(payload) {
+    //   const toSend = {
+    //     id:payload.id||null,
+    //     name: payload.name,
+    //     description: payload.description || "",
+    //     startDate: payload.startDate || null,
+    //     endDate: payload.endDate || null,
+    //     projectId: this.projectId,  
+    //     userId: 1,
+    //     statusId:1, 
+    //   };
 
-      try {
-        if (id) {
-          await this.updateTask(id, toSend);
-          this.snackbarText = "Task updated";
-        } else {
-          await this.createTask(toSend);
-          this.snackbarText = "Task created";
-        }
-        this.snackbar = true;
-        this.dialog = false;
-        await this.fetchTasks(this.projectId);
-      } catch (err) {
-        // console.error("onDialogSave error", err);
-        this.snackbarText = "Save failed";
-        this.snackbar = true;
+    //   try {
+    //     if (toSend.id ) {
+    //       await this.updateTask(id, toSend);
+    //       this.snackbarText = "Task updated";
+    //     } else {
+    //       await this.createTask(toSend);
+    //       this.snackbarText = "Task created";
+    //     }
+    //     this.snackbar = true;
+    //     this.dialog = false;
+    //     await this.fetchTasks(this.projectId);
+    //   } catch (err) {
+    //     // console.error("onDialogSave error", err);
+    //     this.snackbarText = "Save failed";
+    //     this.snackbar = true;
+    //   }
+    // },
+    async onDialogSave(payload) {
+    // id موجود لو تعديل
+    const id = payload.id ?? null
+
+    const toSend = {
+      name: payload.name,
+      description: payload.description || '',
+      startDate: payload.startDate || null,
+      endDate: payload.endDate || null,
+      projectId: this.projectId,               // يؤخذ دائماً من الراوت/الأب
+      userId: 1,                               // عدّله لاحقاً لجلب user حقيقي من auth store
+      statusId: Number(this.statusId(payload.statusKey))
+    }
+
+    try {
+      if (id) {
+        // تحديث
+        await this.updateTask(id, toSend)
+        this.snackbarText = 'Task updated'
+      } else {
+        // إنشاء
+        await this.createTask(toSend)
+        this.snackbarText = 'Task created'
       }
-    },
+
+      // تأكد من تحديث اللوحة
+      await this.fetchTasks(this.projectId)
+
+      // اغلق dialog
+      this.dialog = false
+    } catch (err) {
+      // console.error('onDialogSave error', err)
+      this.snackbarText = 'Save failed'
+    } finally {
+      this.snackbar = true
+    }
+  }
+,
     // move via store action
     // async move(id, dir) {
     //   try {
